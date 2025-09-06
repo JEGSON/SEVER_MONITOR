@@ -1,0 +1,24 @@
+{
+  "generated_at": "2025-09-06T11:41:31.859469",
+  "source": "/Users/wealth/server_monitor/data/metrics.csv",
+  "format": "csv",
+  "timespan": "15m",
+  "window": 10,
+  "summary": {
+    "count": 4,
+    "cpu_avg": null,
+    "cpu_min": null,
+    "cpu_max": null,
+    "mem_avg": null,
+    "mem_min": null,
+    "mem_max": null,
+    "disk_avg": null,
+    "proc_avg": null,
+    "uptime_avg": null
+  },
+  "percentiles": {
+    "cpu": {},
+    "memory": {}
+  },
+  "top_processes": []
+}

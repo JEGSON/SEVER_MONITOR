@@ -1,0 +1,102 @@
+# Server Performance Monitor Configuration
+
+# Monitoring intervals (in seconds)
+intervals:
+  default: 5          # Default collection interval
+  cpu: 1              # CPU metrics collection interval
+  memory: 2           # Memory metrics collection interval
+  disk: 10            # Disk metrics collection interval
+  network: 3          # Network metrics collection interval
+  processes: 5        # Process information collection interval
+
+# Metrics to collect
+metrics:
+  cpu:
+    enabled: true
+    per_core: true
+    load_average: true
+    frequency: true
+    context_switches: true
+    interrupts: true
+    
+  memory:
+    enabled: true
+    physical: true
+    swap: true
+    per_process: true
+    top_consumers: 10   # Number of top memory consuming processes
+    
+  disk:
+    enabled: true
+    usage: true
+    io_stats: true
+    throughput: true
+    latency: true
+    partitions: "all"   # "all" or list of specific partitions
+    
+  network:
+    enabled: true
+    interfaces: "all"   # "all" or list of specific interfaces
+    throughput: true
+    connections: true
+    errors: true
+    
+  processes:
+    enabled: true
+    top_cpu: 10        # Number of top CPU consuming processes
+    top_memory: 10     # Number of top memory consuming processes
+    zombie_detection: true
+    
+  system:
+    enabled: true
+    uptime: true
+    users: true
+    temperature: true   # Requires sensor support
+    battery: false      # Enable for laptops/UPS monitoring
+
+# Output settings
+output:
+  console:
+    enabled: true
+    format: "table"     # "table", "json", "simple"
+    colors: true
+    live: true          # live-refresh in-place console dashboard
+    
+  file:
+    enabled: true
+    format: "csv"       # "csv", "json", "text"
+    path: "./data/metrics.csv"
+    rotate: true
+    max_size: "100MB"
+    backup_count: 5
+    
+  database:
+    enabled: true
+    type: "sqlite"      # "sqlite", "mysql", "postgresql"
+    path: "./data/metrics.db"
+    
+# Logging configuration
+logging:
+  level: "INFO"         # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file: "./logs/monitor.log"
+  max_size: "10MB"
+  backup_count: 3
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Performance settings
+performance:
+  max_history: 1000     # Maximum number of data points to keep in memory
+  cleanup_interval: 300 # Cleanup old data every 5 minutes
+  threading: true       # Enable multi-threading for data collection
+  
+# Alert settings (basic configuration - detailed thresholds in separate file)
+alerts:
+  enabled: false
+  config_file: "./config/alert_thresholds.yaml"
+  
+# Advanced options
+advanced:
+  precision: 2          # Decimal places for floating point metrics
+  timeout: 30           # Timeout for system calls (seconds)
+  retry_count: 3        # Number of retries for failed operations
+  safe_mode: true       # Enable safe mode (graceful error handling)

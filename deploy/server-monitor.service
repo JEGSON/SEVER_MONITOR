@@ -1,0 +1,15 @@
+[Unit]
+Description=Server Monitor
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/server_monitor
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/server_monitor/.venv/bin/python %h/server_monitor/src/server_monitor.py -c %h/server_monitor/config/monitor_config.yaml
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
