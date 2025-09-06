@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  monitor:
+    build: .
+    container_name: server-monitor
+    restart: unless-stopped
+    tty: true           # enable interactive TTY (for --live if you enable it)
+    stdin_open: true
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config:ro
+    command: [
+      "-c", "/app/config/monitor_config.yaml",
+      "--no-live",
+      "--interval", "2",
+      "--metrics", "cpu,memory,disk"
+    ]
+

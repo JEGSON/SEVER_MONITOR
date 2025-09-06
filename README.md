@@ -121,6 +121,17 @@ docker run --rm -it \
 
 Adjust the config by mounting your `config/` directory if needed.
 
+## Docker Compose
+
+Quick one-command run with Compose:
+
+```bash
+docker compose up --build
+```
+
+This uses `docker-compose.yml` to build and start the monitor with volumes mapped to `./data`, `./logs`, and `./config`.
+Edit the `command:` array in `docker-compose.yml` to toggle `--live` and adjust metrics/interval.
+
 ## Systemd Service
 
 An example user service is provided at `deploy/server-monitor.service`.
@@ -142,3 +153,20 @@ GitHub Actions workflow at `.github/workflows/ci.yml` installs dependencies, run
 - Add metrics: implement a new method in `MetricsCollector` and wire it into `collect_all_metrics` behind a config flag.
 - Add storage: create a handler (like CSV/JSON/Database) and register it in `DataHandler._initialize_storage_backends`.
 - Add alert rules: expand `AlertManager.check_alerts` or provide a custom rule evaluator.
+
+## Repository Structure
+
+```python
+.
+├── config/               # YAML configs (monitor, alerts)
+├── data/                 # Output data (CSV/JSON/SQLite)
+├── deploy/               # systemd unit example
+├── logs/                 # Log files (created at runtime)
+├── reports/              # Generated reports (JSON)
+├── scripts/              # Helper scripts (install, run, analyze, report)
+├── src/                  # Application source code
+├── tests/                # Pytest tests
+├── Dockerfile            # Container build
+├── docker-compose.yml    # Compose for one-command run
+└── .github/workflows/    # CI configuration
+```
